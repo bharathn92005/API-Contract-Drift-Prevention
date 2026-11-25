@@ -1,0 +1,39 @@
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user_service/Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - USER_SERVICE_PORT=8001
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  order-service:
+    build:
+      context: .
+      dockerfile: services/order_service/Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - ORDER_SERVICE_PORT=8002
+      - USER_SERVICE_URL=http://user-service:8001
+    depends_on:
+      user-service:
+        condition: service_started
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./contract_platform.db:/app/contract_platform.db
+      - ./reports:/app/reports
+    depends_on:
+      - user-service

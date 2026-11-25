@@ -1,0 +1,53 @@
+{
+  "consumer": {
+    "name": "OrderService"
+  },
+  "provider": {
+    "name": "UserService"
+  },
+  "interactions": [
+    {
+      "description": "a request for user 101",
+      "providerState": "User 101 exists",
+      "request": {
+        "method": "GET",
+        "path": "/users/101"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": 101,
+          "name": "Rahul",
+          "email": "rahul@example.com"
+        }
+      }
+    },
+    {
+      "description": "a request for user that does not exist",
+      "providerState": "User 999 does not exist",
+      "request": {
+        "method": "GET",
+        "path": "/users/999"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "detail": "User 999 not found"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "pactSpecification": {
+      "version": "3.0.0"
+    },
+    "generated_at": "2026-11-18T09:57:31.209130",
+    "consumer_version": "1.0.0"
+  }
+}

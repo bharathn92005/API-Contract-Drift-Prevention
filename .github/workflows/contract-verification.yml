@@ -1,0 +1,65 @@
+name: API Contract Verification
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  contract-verification:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest tests/unit/ -v --tb=short
+
+      - name: Generate consumer contract
+        run: python services/order_service/consumer_contract.py
+
+      - name: Start User Service
+        run: |
+          python services/user_service/main.py &
+          sleep 5
+
+      - name: Run API contract verification
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, 'contract_platform')
+          from verification.verify_provider import run_verification
+
+          report = run_verification(
+              'contracts/orderservice-userservice.json',
+              'http://localhost:8001'
+          )
+
+          if report['overall_status'] != 'PASSED':
+              print('CONTRACT VERIFICATION FAILED')
+              for bc in report.get('breaking_changes_detail', []):
+                  print('BREAKING:', bc.get('description', bc))
+              sys.exit(1)
+
+          print('CONTRACT VERIFICATION PASSED')
+          "
+
+      - name: Run integration tests
+        run: pytest tests/integration/ -v --tb=short
+
+      - name: Stop User Service
+        if: always()
+        run: |
+          pkill -f "user_service/main.py" || true

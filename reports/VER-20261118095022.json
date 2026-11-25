@@ -1,0 +1,37 @@
+{
+  "verification_id": "VER-20261118095022",
+  "timestamp": "2026-11-18T09:50:22.044581",
+  "consumer": "OrderService",
+  "provider": "UserService",
+  "contract_version": "1.0.0",
+  "interactions": [
+    {
+      "description": "a request for user 101",
+      "endpoint": "/users/101",
+      "method": "GET",
+      "expected_status": 200,
+      "passed": true,
+      "breaking_changes": [],
+      "compatible_changes": [],
+      "error": null,
+      "actual_status": 200
+    },
+    {
+      "description": "a request for user that does not exist",
+      "endpoint": "/users/999",
+      "method": "GET",
+      "expected_status": 404,
+      "passed": true,
+      "breaking_changes": [],
+      "compatible_changes": [],
+      "error": null,
+      "actual_status": 404
+    }
+  ],
+  "overall_status": "PASSED",
+  "total_breaking_changes": 0,
+  "total_compatible_changes": 0,
+  "breaking_changes_detail": [],
+  "compatible_changes_detail": [],
+  "recommendations": []
+}

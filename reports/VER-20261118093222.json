@@ -1,0 +1,61 @@
+{
+  "verification_id": "VER-20261118093222",
+  "timestamp": "2026-11-18T09:32:22.227207",
+  "consumer": "OrderService",
+  "provider": "UserService",
+  "contract_version": "1.0.0",
+  "interactions": [
+    {
+      "description": "a request for user 101",
+      "endpoint": "/users/101",
+      "method": "GET",
+      "expected_status": 200,
+      "passed": true,
+      "breaking_changes": [],
+      "compatible_changes": [
+        {
+          "type": "OPTIONAL_FIELD_ADDED",
+          "description": "New field 'phone' added to response (backward compatible)",
+          "endpoint": "/users/101"
+        },
+        {
+          "type": "OPTIONAL_FIELD_ADDED",
+          "description": "New field 'created_at' added to response (backward compatible)",
+          "endpoint": "/users/101"
+        }
+      ],
+      "error": null,
+      "actual_status": 200
+    },
+    {
+      "description": "a request for user that does not exist",
+      "endpoint": "/users/999",
+      "method": "GET",
+      "expected_status": 404,
+      "passed": true,
+      "breaking_changes": [],
+      "compatible_changes": [],
+      "error": null,
+      "actual_status": 404
+    }
+  ],
+  "overall_status": "PASSED",
+  "total_breaking_changes": 0,
+  "total_compatible_changes": 2,
+  "breaking_changes_detail": [],
+  "compatible_changes_detail": [
+    {
+      "type": "OPTIONAL_FIELD_ADDED",
+      "description": "New field 'phone' added to response (backward compatible)",
+      "endpoint": "/users/101"
+    },
+    {
+      "type": "OPTIONAL_FIELD_ADDED",
+      "description": "New field 'created_at' added to response (backward compatible)",
+      "endpoint": "/users/101"
+    }
+  ],
+  "recommendations": [
+    "Compatible changes detected. No action required, but consider updating consumer contracts."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "verification_id": "VER-20261125141815",
+  "timestamp": "2026-11-25T14:18:15.184267",
+  "consumer": "OrderService",
+  "provider": "UserService",
+  "contract_version": "1.0.0",
+  "interactions": [
+    {
+      "description": "a request for user 101",
+      "endpoint": "/users/101",
+      "method": "GET",
+      "expected_status": 200,
+      "passed": false,
+      "breaking_changes": [],
+      "compatible_changes": [],
+      "error": "Cannot connect to provider at http://localhost:8003: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "description": "a request for user that does not exist",
+      "endpoint": "/users/999",
+      "method": "GET",
+      "expected_status": 404,
+      "passed": false,
+      "breaking_changes": [],
+      "compatible_changes": [],
+      "error": "Cannot connect to provider at http://localhost:8003: [WinError 10061] No connection could be made because the target machine actively refused it"
+    }
+  ],
+  "overall_status": "ERROR",
+  "total_breaking_changes": 0,
+  "total_compatible_changes": 0,
+  "breaking_changes_detail": [],
+  "compatible_changes_detail": [],
+  "recommendations": []
+}

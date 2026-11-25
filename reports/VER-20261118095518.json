@@ -1,0 +1,100 @@
+{
+  "verification_id": "VER-20261118095518",
+  "timestamp": "2026-11-18T09:55:18.051068",
+  "consumer": "OrderService",
+  "provider": "UserService",
+  "contract_version": "1.0.0",
+  "interactions": [
+    {
+      "description": "a request for user 101",
+      "endpoint": "/users/101",
+      "method": "GET",
+      "expected_status": 200,
+      "passed": false,
+      "breaking_changes": [
+        {
+          "type": "REQUIRED_FIELD_REMOVED",
+          "description": "Required field 'id' is missing from response",
+          "severity": "CRITICAL",
+          "endpoint": "/users/101"
+        },
+        {
+          "type": "REQUIRED_FIELD_REMOVED",
+          "description": "Required field 'name' is missing from response",
+          "severity": "CRITICAL",
+          "endpoint": "/users/101"
+        },
+        {
+          "type": "REQUIRED_FIELD_REMOVED",
+          "description": "Required field 'email' is missing from response",
+          "severity": "CRITICAL",
+          "endpoint": "/users/101"
+        }
+      ],
+      "compatible_changes": [
+        {
+          "type": "OPTIONAL_FIELD_ADDED",
+          "description": "New field 'user_id' added to response (backward compatible)",
+          "endpoint": "/users/101"
+        },
+        {
+          "type": "OPTIONAL_FIELD_ADDED",
+          "description": "New field 'full_name' added to response (backward compatible)",
+          "endpoint": "/users/101"
+        }
+      ],
+      "error": null,
+      "actual_status": 200
+    },
+    {
+      "description": "a request for user that does not exist",
+      "endpoint": "/users/999",
+      "method": "GET",
+      "expected_status": 404,
+      "passed": true,
+      "breaking_changes": [],
+      "compatible_changes": [],
+      "error": null,
+      "actual_status": 404
+    }
+  ],
+  "overall_status": "FAILED",
+  "total_breaking_changes": 3,
+  "total_compatible_changes": 2,
+  "breaking_changes_detail": [
+    {
+      "type": "REQUIRED_FIELD_REMOVED",
+      "description": "Required field 'id' is missing from response",
+      "severity": "CRITICAL",
+      "endpoint": "/users/101"
+    },
+    {
+      "type": "REQUIRED_FIELD_REMOVED",
+      "description": "Required field 'name' is missing from response",
+      "severity": "CRITICAL",
+      "endpoint": "/users/101"
+    },
+    {
+      "type": "REQUIRED_FIELD_REMOVED",
+      "description": "Required field 'email' is missing from response",
+      "severity": "CRITICAL",
+      "endpoint": "/users/101"
+    }
+  ],
+  "compatible_changes_detail": [
+    {
+      "type": "OPTIONAL_FIELD_ADDED",
+      "description": "New field 'user_id' added to response (backward compatible)",
+      "endpoint": "/users/101"
+    },
+    {
+      "type": "OPTIONAL_FIELD_ADDED",
+      "description": "New field 'full_name' added to response (backward compatible)",
+      "endpoint": "/users/101"
+    }
+  ],
+  "recommendations": [
+    "Maintain backward compatibility or update consumer contracts after coordinating the API change.",
+    "Review all breaking changes and ensure dependent services are updated before deployment."
+  ]
+}
